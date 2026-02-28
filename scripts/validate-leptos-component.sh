@@ -37,10 +37,11 @@ if rg -n '#[0-9A-Fa-f]{3,8}\b' "${FILE}" >/dev/null; then
   exit 1
 fi
 
-# Catch hardcoded rgb/rgba/hsl/hsla colors (but allow inside var() or color-mix())
-if rg -n -e '\b(rgb|rgba|hsl|hsla)\s*\(' "${FILE}" | rg -v 'color-mix' >/dev/null 2>&1; then
+# Catch hardcoded rgb/rgba/hsl/hsla colors (allow inside color-mix() expressions)
+# Strip color-mix(...) (one level of nested parens) first, then check remaining text
+if sed -E 's/color-mix\([^()]*(\([^()]*\)[^()]*)*\)//g' "${FILE}" | rg -n -e '\b(rgb|rgba|hsl|hsla)\s*\(' >/dev/null 2>&1; then
   echo "Hardcoded rgb/rgba/hsl colors detected. Prefer CSS variables or color-mix()." >&2
-  rg -n -e '\b(rgb|rgba|hsl|hsla)\s*\(' "${FILE}" | rg -v 'color-mix' || true
+  sed -E 's/color-mix\([^()]*(\([^()]*\)[^()]*)*\)//g' "${FILE}" | rg -n -e '\b(rgb|rgba|hsl|hsla)\s*\(' || true
   exit 1
 fi
 
