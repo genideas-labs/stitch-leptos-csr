@@ -14,9 +14,9 @@ pub fn ActivityCard(
 ) -> impl IntoView {
     let is_merged = action == "MERGED";
     let badge_style = if is_merged {
-        "display: inline-block; padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 600; border-radius: 9999px; background: rgba(138, 43, 226, 0.3); color: #d0a9f5;"
+        "display: inline-block; padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 600; border-radius: 9999px; background: color-mix(in srgb, var(--color-accent) 30%, transparent); color: var(--color-accent);"
     } else {
-        "display: inline-block; padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 600; border-radius: 9999px; background: rgba(25, 230, 111, 0.3); color: var(--color-primary);"
+        "display: inline-block; padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 600; border-radius: 9999px; background: color-mix(in srgb, var(--color-success) 30%, transparent); color: var(--color-primary);"
     };
 
     view! {

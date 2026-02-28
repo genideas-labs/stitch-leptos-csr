@@ -30,6 +30,17 @@ bash scripts/fetch-stitch.sh "<signed-url>" "<output-file>"
 
 4. Use `screenshot.downloadUrl` as visual intent reference.
 
+## Reference Files
+
+| File | Purpose |
+|------|---------|
+| [references/skill-mapping.md](references/skill-mapping.md) | Original Stitch skill → Leptos equivalents |
+| [references/prompt-template.md](references/prompt-template.md) | Stitch prompt baseline format |
+| [references/leptos-implementation-checklist.md](references/leptos-implementation-checklist.md) | Quality gate checklist |
+| [references/style-guide.json](references/style-guide.json) | Project CSS variables, Tailwind→CSS mapping, Leptos view! gotchas |
+| [references/component-template.rs](references/component-template.rs) | Leptos component starter skeleton |
+| [examples/gold-standard-card.rs](examples/gold-standard-card.rs) | Complete ActivityCard port — reference implementation |
+
 ## Leptos Implementation Rules
 
 Follow these rules when converting Stitch output:
